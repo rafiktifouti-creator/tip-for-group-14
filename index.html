@@ -1,202 +1,250 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta charset="UTF-8">
-<title>المجموعة 14 — تحفيز</title>
-<link rel="icon" href="Img.jpg.webp">
-<style>
-   
-    body {
-        font-family: monospace;
-        background-color: #b0b0b0;
-        color: #333;
-        margin: 0;
-        padding: 20px 0 100px 0;
-        text-align: center;
-    }
-    h1 {
-        color: #c00; /* أحمر */
-        margin-bottom: 8px;
-        font-size: 28px; /* أصغر */
-    }
-    h2 {
-        color: #007acc; /* أزرق */
-        margin-bottom: 15px;
-        font-size: 20px; /* أصغر */
-        opacity: 1; 
-        transition: all 0.6s ease;
-    }
-    .hidden {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    #output1, #output2 {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        margin-bottom: 15px;
-    }
-    .tip {
-        background-color: #fff;
-        padding: 15px 25px; /* أصغر */
-        border-radius: 10px; /* أصغر */
-        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-        margin-bottom: 12px;
-        width: 90%;
-        max-width: 600px; /* أصغر */
-        opacity: 0;
-        transform: translateY(20px);
-        transition: all 0.5s ease;
-        font-size: 16px; /* أصغر */
-        line-height: 1.5;
-        text-align: center;
-    }
-    #finalContainer {
-        margin-bottom: 15px;
-    }
-    #final {
-        font-size: 20px; /* أصغر */
-        font-weight: bold;
-        color: #007acc; /* أزرق */
-        text-align: center;
-        background-color: transparent;
-        opacity: 0;
-        transform: translateY(20px);
-        transition: all 0.6s ease;
-    }
-    #skipButton {
-        position: fixed;
-        bottom: 15px;
-        left: 50%;
-        transform: translateX(-50%);
-        padding: 12px 25px; /* أصغر */
-        font-size: 16px; /* أصغر */
-        background-color: #28a745;
-        color: #fff;
-        border: none;
-        border-radius: 6px; /* أصغر */
-        cursor: pointer;
-        z-index: 1000;
-    }
-    #skipButton:hover {
-        background-color: #1e7e34;
-    }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المجموعة 9 — نصائح تحفيزية</title>
+    <link rel="icon" href="logo2.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #eef3f9;
+            --card: #ffffff;
+            --ink: #1d2b3a;
+            --muted: #5b6b7c;
+            --blue: #1f5fa8;
+            --orange: #f28c1e;
+            --shadow: 0 3px 10px rgba(31, 95, 168, 0.12);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            margin: 0;
+            padding: 32px 16px 50px;
+            text-align: center;
+        }
+
+        .logo {
+            width: clamp(110px, 28vw, 160px);
+            height: auto;
+            display: block;
+            margin: 0 auto 8px;
+            mix-blend-mode: multiply;
+        }
+
+        h1 {
+            color: var(--blue);
+            font-size: clamp(26px, 6vw, 36px);
+            font-weight: 800;
+            margin: 0 0 28px;
+        }
+
+        h2 {
+            color: var(--blue);
+            font-size: clamp(20px, 5vw, 25px);
+            font-weight: 800;
+            margin: 0 0 16px;
+            transition: opacity 0.5s ease;
+        }
+
+        h2.hidden { opacity: 0; }
+
+        section { margin-bottom: 40px; }
+
+        .list {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .tip {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            max-width: 600px;
+            background: var(--card);
+            border-right: 6px solid var(--orange);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 14px 18px;
+            text-align: right;
+            font-size: clamp(16px, 4vw, 19px);
+            line-height: 1.7;
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .tip.show { opacity: 1; transform: none; }
+
+        .num {
+            flex: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--blue);
+            color: #fff;
+            font-weight: 800;
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tip strong { color: var(--blue); font-weight: 800; }
+
+        #final {
+            margin: 0 auto;
+            max-width: 600px;
+            text-align: center;
+            color: var(--blue);
+            font-size: clamp(20px, 5vw, 24px);
+            font-weight: 800;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        #final.show { opacity: 1; }
+
+        #skipButton {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 12px 26px;
+            font-family: inherit;
+            font-size: 17px;
+            font-weight: 600;
+            background: var(--orange);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        #skipButton:hover { background: #d97706; }
+        #skipButton:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+        #skipButton[hidden] { display: none; }
+
+        footer { margin-top: 36px; font-size: 15px; }
+        footer a { color: var(--muted); text-decoration: none; }
+        footer a:hover { color: var(--blue); text-decoration: underline; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .tip, h2, #final { transition: none; transform: none; }
+        }
+    </style>
 </head>
+
 <body>
-<a style="color: black; text-decoration: none;" href="https://rafiktifouti-creator.github.io/rafik-web/" target="_blank"><p>@ by rafik</p></a>
-<h1>المجموعة 14 — تحفيز</h1>
-<h2 id="firstSubtitle">G14 نصائح تحفيزية للنجاح في حياتك</h2>
-<div id="output1"></div>
+    <img class="logo" src="logo2.jpg" alt="شعار المجموعة 9">
+    <h1>المجموعة 9 — نصائح تحفيزية</h1>
 
-<h2 id="secondTitle" class="hidden">G14 نصائح تحفيزية للنجاح في الجامعة</h2>
-<div id="output2"></div>
+    <section>
+        <h2>9 نصائح للنجاح في حياتك</h2>
+        <div class="list" id="output1"></div>
+    </section>
 
-<div id="finalContainer">
-    <div id="final">💪استمر وكن الأفضل!💪</div>
-</div>
+    <section>
+        <h2 id="secondTitle" class="hidden">9 نصائح للنجاح في الجامعة</h2>
+        <div class="list" id="output2"></div>
+    </section>
 
-<button id="skipButton">عرض كل النصائح فوراً</button>
+    <p id="final">💪 استمر وكن الأفضل! 💪</p>
 
-<script>
-const tips1 = [
-    "1) ثق بنفسك دائمًا: النجاح يبدأ من إيمانك بقدرتك على التعلم والتطوير.",
-    "2) ضع أهدافًا واضحة: حدد ما تريد تحقيقه في كل فصل دراسي وكل مشروع.",
-    "3) ابدأ بالمهام الصعبة أولًا: إنجاز المهمات الصعبة يعطيك دفعة قوية وتحفيزًا مستمرًا.",
-    "4) تعلم من الأخطاء: كل خطأ هو فرصة لتصبح أفضل، لا تخف من الفشل.",
-    "5) استمر في التعلم: المعلوماتية مجال سريع التطور، حافظ على فضولك لمعرفة كل جديد.",
-    "6) قسم وقتك بحكمة: التنظيم الجيد للوقت يزيد إنتاجيتك ويقلل الضغط.",
-    "7) طبق ما تعلمته عمليًا: البرمجة والمشاريع العملية تثبت المعلومات أكثر من النظرية فقط.",
-    "8) احط نفسك بأشخاص إيجابيين: زملاء متعاونون وأساتذة ملهمون يدفعونك للأمام.",
-    "9) احتفل بالإنجازات الصغيرة: كل خطوة ناجحة تستحق تقديرك لنفسك.",
-    "10) ابقَ مرنًا: لا تيأس إذا لم تنجح من المرة الأولى، جرب طرقًا جديدة وابدأ مجددًا.",
-    "11) تحدى نفسك باستمرار: شارك في مسابقات أو مشاريع أكبر لتتطور أكثر.",
-    "12) اعتنِ بنفسك جسديًا وعقليًا: نوم كافٍ، طعام صحي، وفواصل للراحة تزيد تركيزك.",
-    "13) احتفظ بدافعك: تذكّر دائمًا لماذا اخترت شعبة المعلوماتية وما تريد تحقيقه في المستقبل.",
-    "14) لا تتوقف عن المحاولة: الاستمرارية هي مفتاح النجاح الحقيقي، كل يوم فرصة جديدة للتقدم."
-];
+    <button id="skipButton" type="button">عرض كل النصائح</button>
 
-const tips2 = [
-    "1) ابدأ يومك بخطة واضحة.",
-    "2) ركز على المهام الأساسية قبل الثانوية.",
-    "3) تعلم استخدام أدوات التطوير الحديثة.",
-    "4) تابع الدورات التعليمية عبر الإنترنت.",
-    "5) شارك في مشاريع جماعية صغيرة.",
-    "6) لا تخف من تجربة لغات برمجة جديدة.",
-    "7) احرص على قراءة أكواد الآخرين للتعلم.",
-    "8) استخدم GitHub لتوثيق مشاريعك.",
-    "9) حضر للامتحانات بشكل منتظم.",
-    "10) لا تؤجل المهام المهمة.",
-    "11) تواصل مع أساتذتك وزملائك باستمرار.",
-    "12) طوّر مهارات حل المشاكل لديك.",
-    "13) اعتن بصحتك الجسدية والنفسية.",
-    "14) احتفل بكل تقدم تحققه مهما كان صغيراً."
-];
+    <footer>
+        <a href="https://rafiktifouti-creator.github.io/rafik-web/" target="_blank" rel="noopener" dir="ltr">@by_rafik</a>
+    </footer>
 
-const colors = [
-    "#d35400", "#1f618d", "#b9770e", "#117a65", "#6e2c00",
-    "#7d6608", "#117864", "#2e4053", "#9c640c", "#1a5276",
-    "#b03a2e", "#4d5656", "#6c3483", "#2874a6"
-];
+    <script>
+        // كل نصيحة: [العنوان، الشرح]
+        const tips1 = [
+            ["ثق بنفسك", "النجاح يبدأ من إيمانك بقدرتك على التعلم والتطور."],
+            ["تعلّم من أخطائك", "كل خطأ فرصة لتصبح أفضل، فلا تخف من الفشل."],
+            ["تذكّر دافعك", "تذكّر دائمًا لماذا اخترت شعبة المعلوماتية وما تريد تحقيقه."],
+            ["واصل المحاولة", "الاستمرار مفتاح النجاح، وكل يوم فرصة جديدة للتقدم."],
+            ["طبّق ما تتعلمه", "المشاريع العملية والبرمجة تثبّت المعلومات أكثر من النظرية وحدها."],
+            ["أحط نفسك بالإيجابيين", "زملاء متعاونون وأساتذة ملهمون يدفعونك إلى الأمام."],
+            ["احتفل بإنجازاتك الصغيرة", "كل خطوة ناجحة تستحق التقدير."],
+            ["كن مرنًا", "إن لم تنجح من المرة الأولى، جرّب طريقة جديدة وابدأ من جديد."],
+            ["اعتنِ بنفسك", "نوم كافٍ وطعام صحي وفترات راحة تزيد تركيزك."]
+        ];
 
-const output1 = document.getElementById('output1');
-const output2 = document.getElementById('output2');
-const secondTitle = document.getElementById('secondTitle');
-const finalText = document.getElementById('final');
-const skipButton = document.getElementById('skipButton');
+        const tips2 = [
+            ["نظّم وقتك", "ضع جدولًا أسبوعيًا للدراسة والمراجعة."],
+            ["اسأل دون خجل", "لا تتردد في السؤال عندما لا تفهم."],
+            ["جرّب لغات جديدة", "لا تخف من تعلّم لغات برمجة جديدة."],
+            ["اقرأ أكواد الآخرين", "ستتعلم منها أساليب لم تفكر فيها."],
+            ["استخدم GitHub", "وثّق مشاريعك واحتفظ بها في مكان واحد."],
+            ["حضّر للامتحانات مبكرًا", "المراجعة المنتظمة أفضل من الحفظ في الليلة الأخيرة."],
+            ["لا تؤجل المهام المهمة", "ابدأ بها أولًا، فتزول عنك ضغوطها."],
+            ["تواصل مع زملائك وأساتذتك", "تبادل الأفكار والأسئلة يسرّع تعلمك."],
+            ["طوّر حل المشكلات", "هذه المهارة هي أساس البرمجة الجيدة."]
+        ];
 
-let charDelay = 40;
-const lineDelay = 500;
-let skip = false;
+        const secondTitle = document.getElementById("secondTitle");
+        const finalEl = document.getElementById("final");
+        const skipButton = document.getElementById("skipButton");
 
-async function showTip(container, text, color){
-    const div = document.createElement('div');
-    div.className = 'tip';
-    div.style.color = color;
-    div.textContent = text;
-    container.appendChild(div);
+        const delay = 450;
+        let skip = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if(skip){
-        div.style.opacity = 1;
-        div.style.transform = 'translateY(0)';
-        return;
-    }
+        const wait = ms => new Promise(r => setTimeout(r, ms));
 
-    await new Promise(r => setTimeout(r, charDelay));
-    div.style.opacity = 1;
-    div.style.transform = 'translateY(0)';
-    await new Promise(r => setTimeout(r, lineDelay));
-}
+        async function showTips(container, tips) {
+            for (let i = 0; i < tips.length; i++) {
+                const div = document.createElement("div");
+                div.className = "tip";
 
-async function showTips(){
-    // عرض المجموعة الأولى
-    for(let i=0; i<tips1.length; i++){
-        await showTip(output1, tips1[i], colors[i]);
-    }
+                const num = document.createElement("span");
+                num.className = "num";
+                num.textContent = i + 1;
 
-    // بعد انتهاء المجموعة الأولى، ظهور عنوان المجموعة الثانية
-    secondTitle.classList.remove('hidden');
+                const text = document.createElement("span");
+                const title = document.createElement("strong");
+                title.textContent = tips[i][0] + ": ";
+                text.append(title, tips[i][1]);
 
-    // عرض المجموعة الثانية
-    for(let i=0; i<tips2.length; i++){
-        await showTip(output2, tips2[i], colors[i]);
-    }
+                div.append(num, text);
+                container.appendChild(div);
 
-    // بعد انتهاء كل النصائح، عرض النص النهائي
-    finalText.style.opacity = 1;
-    finalText.style.transform = 'translateY(0)';
-}
+                void div.offsetHeight; // يرسم العنصر قبل بدء الحركة
+                div.classList.add("show");
 
-skipButton.addEventListener('click', ()=>{ 
-    skip = true; 
-    secondTitle.classList.remove('hidden'); 
-    finalText.style.opacity = 1; 
-    finalText.style.transform = 'translateY(0)'; 
-});
+                if (!skip) await wait(delay);
+            }
+        }
 
-showTips();
-</script>
+        async function run() {
+            await showTips(document.getElementById("output1"), tips1);
 
+            secondTitle.classList.remove("hidden");
+            if (!skip) await wait(delay);
+
+            await showTips(document.getElementById("output2"), tips2);
+
+            finalEl.classList.add("show");
+            skipButton.hidden = true;
+        }
+
+        skipButton.addEventListener("click", () => {
+            skip = true;
+            skipButton.hidden = true;
+        });
+
+        run();
+    </script>
 </body>
 </html>
